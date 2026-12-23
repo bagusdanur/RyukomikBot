@@ -21,7 +21,7 @@ class KaganeDownloaderTests(unittest.IsolatedAsyncioTestCase):
                 {
                     "title": "Kagane Comic",
                     "slug": "kagane-comic",
-                    "image": "https://api.ryukomik.web.id/kagane/image?url=https%3A%2F%2Fkagane.to%2Fcover.jpg",
+                    "image": "https://api.ryukomik.com/kagane/image?url=https%3A%2F%2Fkagane.to%2Fcover.jpg",
                     "type_genre": "manhwa",
                     "update": "Chapter 12",
                     "rating": "9.0",

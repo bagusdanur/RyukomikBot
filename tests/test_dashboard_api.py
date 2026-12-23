@@ -149,7 +149,7 @@ class DashboardApiTests(unittest.TestCase):
         user = {"id": 1, "username": "Admin", "role": "admin"}
         payload = self.module.AssignmentCreate(
             manga="Project Baru", chapter="5", staff_id=100, role="TL",
-            rate_per_chapter=5000, deadline_at="2026-07-30",
+            rate_per_chapter=5000, deadline_at="2027-07-30",
         )
         result = asyncio.run(self.module.create_dashboard_assignment(payload, user))
         assignment = asyncio.run(self.module.assignments(status="claimed", search="Project Baru", user=user))[0]
@@ -161,7 +161,7 @@ class DashboardApiTests(unittest.TestCase):
         payload = self.module.TlTsPairCreate(
             manga="Pair Baru", chapter="1-2", tl_staff_id=100, ts_staff_id=200,
             tl_rate_per_chapter=4000, ts_rate_per_chapter=5000,
-            deadline_at="2026-08-20",
+            deadline_at="2027-08-20",
         )
         with patch(
             "dashboard.backend.routers.pair.create_pair_workspace",
@@ -185,7 +185,7 @@ class DashboardApiTests(unittest.TestCase):
             chapter="1-2",
             role="TL",
             rate_per_chapter=7000,
-            deadline_at="2026-07-30",
+            deadline_at="2027-07-30",
         )
         result = asyncio.run(self.module.update_dashboard_assignment(1, payload, user))
         self.assertTrue(result["ok"])
@@ -201,7 +201,7 @@ class DashboardApiTests(unittest.TestCase):
             chapter="3",
             role="TL",
             rate_per_chapter=8000,
-            deadline_at="2026-07-30",
+            deadline_at="2027-07-30",
         )
         with self.assertRaises(self.module.HTTPException) as raised:
             asyncio.run(self.module.update_dashboard_assignment(3, payload, user))

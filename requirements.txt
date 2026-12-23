@@ -1,8 +1,11 @@
-discord.py>=2.7.0
-python-dotenv>=1.0.0
-aiosqlite>=0.19.0
-aiohttp>=3.9.0
-boto3>=1.40.0
-cryptography>=44.0.0
-reportlab>=4.2.0
-Pillow>=10.0.0
+# Runtime dependencies — pinned agar versi tidak bergeser tanpa sengaja.
+# Versi di bawah = versi yang terbukti jalan di produksi (Python 3.11).
+# Naikkan versi secara sadar + jalankan `make check` sebelum deploy.
+discord.py==2.7.1
+python-dotenv==1.2.2
+aiosqlite==0.22.1
+aiohttp==3.14.3
+boto3==1.42.89
+cryptography==50.0.1
+reportlab==5.0.0
+Pillow==12.3.0

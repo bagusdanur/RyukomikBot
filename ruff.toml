@@ -1,0 +1,23 @@
+# Konfigurasi ruff untuk RyukomikBot.
+# Sengaja konservatif: fokus ke aturan yang menangkap BUG NYATA (nama/definisi
+# tidak ada, error sintaks, dsb). Aturan gaya (I001, UP0xx, BLE001, ...) belum
+# diaktifkan karena masih ada ~750 temuan lama — aktifkan bertahap + `--fix`.
+target-version = "py311"
+line-length = 110
+exclude = [".venv", "backups", "data", "dashboard/frontend", "__pycache__"]
+
+[lint]
+select = [
+    "E9",   # error sintaks / runtime import
+    "F63",  # invalid print/practice syntax
+    "F7",   # syntax error di statement
+    "F82",  # nama tidak terdefinisi (F821 F822 F823)
+    "F811", # redefinisi nama yang tidak terpakai
+]
+
+[lint.per-file-ignores]
+"tests/*" = []
+# app.py masih punya definisi lokal warisan (PayrateUpdate, RecruitmentSettingsUpdate,
+# create_pair_workspace) yang menimpa versi import dari routers/. Perilaku saat ini
+# bergantung pada definisi lokal itu, jadi jangan dihapus tanpa refactor sadar.
+"dashboard/backend/app.py" = ["F811"]

@@ -34,3 +34,23 @@ dashboard/frontend/*.tsbuildinfo
 data/backups/
 
 dashboard/.raw-api-key
+
+# Local backups & operasional
+backups/
+data/deploy-backups/
+.pytest_all.*
+
+# Skrip manual / sisa proyek lain di root (lihat docs/MUTU_BASELINE.md)
+/check_db2.py
+/check_payrates.py
+/ocr_prototype.py
+/ocr_prototype_v2.py
+/prepare_giantess_opening_repairs.py
+/review_render.py
+/test_pydantic.py
+/test_review_render.py
+/test_staff.py
+/test_staff_route.py
+/test_translation_memory.py
+/translate_text_test.py
+/typeset_test.py

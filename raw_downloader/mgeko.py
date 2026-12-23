@@ -19,8 +19,17 @@ HEADERS = {
 
 
 def _session() -> aiohttp.ClientSession:
-    connector = aiohttp.TCPConnector(resolver=aiohttp.ThreadedResolver())
-    return aiohttp.ClientSession(connector=connector, headers=HEADERS)
+    # keepalive_timeout menahan koneksi TCP tetap hidup -> mengurangi TIME_WAIT
+    # limit/limit_per_host mencegah port exhaustion saat request burst
+    connector = aiohttp.TCPConnector(
+        resolver=aiohttp.ThreadedResolver(),
+        keepalive_timeout=45,
+        limit=32,
+        limit_per_host=8,
+        ttl_dns_cache=300,
+    )
+    timeout = aiohttp.ClientTimeout(total=45, connect=10, sock_read=30)
+    return aiohttp.ClientSession(connector=connector, headers=HEADERS, timeout=timeout)
 
 
 def _clean_id(value: str) -> str:
@@ -64,7 +73,7 @@ class MgekoDownloader:
                 source="mgeko",
                 stage="search",
                 params={"q": query},
-                timeout=6,
+                timeout=20,
                 validator=lambda p: isinstance(p.get("data"), list),
             )
         if not data:
@@ -91,7 +100,7 @@ class MgekoDownloader:
                 f"{self.api_url}/detail/{clean_manga}",
                 source="mgeko",
                 stage=f"detail:{clean_manga}",
-                timeout=6,
+                timeout=20,
                 validator=lambda p: bool((p.get("data") or {}).get("chapters")),
             )
         return data.get("data") if data else None

@@ -21,7 +21,7 @@ class VortexDownloaderTests(unittest.IsolatedAsyncioTestCase):
                 {
                     "title": "Vortex Comic",
                     "slug": "vortex-comic",
-                    "image": "https://api.ryukomik.web.id/vortex/image?url=https%3A%2F%2Fstorage.vortexscans.org%2Fcover.jpg",
+                    "image": "https://api.ryukomik.com/vortex/image?url=https%3A%2F%2Fstorage.vortexscans.org%2Fcover.jpg",
                     "type_genre": "manhwa",
                     "update": "Chapter 10",
                     "rating": "8.5",

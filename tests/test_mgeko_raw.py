@@ -21,7 +21,7 @@ class MgekoDownloaderTests(unittest.IsolatedAsyncioTestCase):
                 {
                     "title": "Mgeko Manga",
                     "slug": "mgeko-manga",
-                    "image": "https://api.ryukomik.web.id/mgeko/image?url=https%3A%2F%2Fmgeko.cc%2Fcover.jpg",
+                    "image": "https://api.ryukomik.com/mgeko/image?url=https%3A%2F%2Fmgeko.cc%2Fcover.jpg",
                     "type_genre": "manga",
                     "update": "Chapter 25",
                     "rating": "8.7",

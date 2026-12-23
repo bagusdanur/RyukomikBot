@@ -1,12 +1,19 @@
 import asyncio
 import logging
 import os
+import random
 from typing import Any, Callable, Iterable, Optional
 
 import aiohttp
 
 logger = logging.getLogger(__name__)
 RETRYABLE_STATUSES = {408, 425, 429, 500, 502, 503, 504}
+
+
+def _backoff(attempt: int, base: float = 1.0, cap: float = 8.0) -> float:
+    """Exponential backoff + jitter supaya retry tidak menumpuk bersamaan."""
+    delay = min(cap, base * (2 ** (attempt - 1)))
+    return delay + random.uniform(0, delay * 0.3)
 
 
 async def get_json(
@@ -37,7 +44,7 @@ async def get_json(
             reason = type(error).__name__
         logger.warning("RAW %s %s attempt %s/%s failed: %s", source, stage, attempt, attempts, reason)
         if attempt < attempts:
-            await asyncio.sleep(0.5 * attempt)
+            await asyncio.sleep(_backoff(attempt))
     return None
 
 

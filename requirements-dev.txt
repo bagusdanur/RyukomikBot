@@ -1,0 +1,8 @@
+# Dev/test dependencies — pinned sama seperti requirements.txt runtime.
+# Pakai: uv pip install -r requirements-dev.txt  (atau `.venv/bin/python -m pip`)
+# Versi di bawah = versi yang terbukti jalan bareng runtime pinned (Python 3.11).
+-r requirements.txt
+
+pytest==9.2.0
+ruff==0.17.6
+pre-commit==4.7.0

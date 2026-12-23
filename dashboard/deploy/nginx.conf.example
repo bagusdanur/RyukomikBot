@@ -1,8 +1,8 @@
 server {
     listen 443 ssl http2;
-    server_name staff.ryukomik.web.id;
+    server_name staff.ryukomik.com;
 
-    root /var/www/staff.ryukomik.web.id;
+    root /var/www/staff.ryukomik.com;
     index index.html;
 
     location / {

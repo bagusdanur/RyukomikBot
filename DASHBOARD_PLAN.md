@@ -29,7 +29,7 @@ Biaya tambahan hanya diperlukan jika:
 - menggunakan storage, email, monitoring, atau backup berbayar;
 - trafik dan data sudah melebihi kapasitas VPS.
 
-Subdomain seperti `staff.ryukomik.web.id` dapat memakai domain yang sudah ada.
+Subdomain seperti `staff.ryukomik.com` dapat memakai domain yang sudah ada.
 
 ## 3. Arsitektur
 
