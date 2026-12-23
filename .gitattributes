@@ -1,0 +1,19 @@
+# Normalisasi line-ending: semua teks LF (repo dikerjakan di Linux)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Biner — jangan pernah dikonversi
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.gz binary
+*.zip binary
+*.db binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
