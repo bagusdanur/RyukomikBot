@@ -57,6 +57,29 @@ sehingga proses pytest tidak lagi menggantung setelah semua tes selesai.
   dashboard tidak ditutup (thread non-daemon). Ditutup lewat hook
   `pytest_sessionfinish` di `conftest.py`.
 
+## Line-ending & `.gitattributes`
+
+Aturan repo: teks LF (`* text=auto eol=lf`), biner tidak dikonversi (`*.png`, `*.db`, …).
+Commit `chore: normalisasi line-ending CRLF->LF` hanya menghapus `\r` (cek dengan
+`git diff --ignore-cr-at-eol` → kosong) supaya diff berikutnya jujur dan tidak lagi
+ribuan baris palsu.
+
+## Lokasi skrip
+
+- Skrip operasional yang masih dipakai → `tools/` (`check_staff.py`, `clean_invoices.py`,
+  `fix_db.py`; path DB dihitung dari `__file__` → `../../data/...`).
+- Sisa pipeline proyek lain (`review_render.py`, `ocr_prototype*.py`, `typeset_test.py`,
+  `translate_text_test.py`, …) → `tools/manual/`, di-ignore `.gitignore`, tidak di-commit.
+
+## SQLite vs PostgreSQL (jangan tertukar)
+
+| Data | Tempat | Catatan |
+|---|---|---|
+| Bot (assignment, staff, backup) | SQLite `data/ryukomik.db`, mode **WAL** | Satu file; `_backup_sync` di `operations.py` kini menjalankan `PRAGMA wal_checkpoint(TRUNCATE)` sebelum `backup()` agar file utama utuh dan `-wal` tidak membengkak |
+| Dashboard API | Postgres `ryukomik_project` | Dipakai juga antrean `project_discord_events` (lihat `project_event_sync_loop`) |
+
+`data/staff_pay.db` dan `data/dashboard.db` = 0 byte, bukan DB produksi.
+
 ## Utang teknis yang sengaja dibiarkan
 
 - `ruff.toml` masih konservatif (baru aturan bug-level). Dengan ruleset luas masih ada

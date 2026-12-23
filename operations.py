@@ -267,6 +267,8 @@ def _backup_sync(source, destination):
     source_connection = sqlite3.connect(source)
     backup_connection = sqlite3.connect(destination)
     try:
+        # DB bot memakai WAL: checkpoint dulu agar file .db utama utuh dan -wal tidak membengkak.
+        source_connection.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         source_connection.backup(backup_connection)
         integrity = backup_connection.execute("PRAGMA integrity_check").fetchone()[0]
     finally:
